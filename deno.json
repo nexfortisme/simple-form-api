@@ -1,5 +1,6 @@
 {
   "imports": {
+    "@hig/jwt": "jsr:@hig/jwt@^0.1.1",
     "@std/dotenv": "jsr:@std/dotenv@^0.225.5",
     "hono": "jsr:@hono/hono@^4.10.7"
   },

@@ -1,16 +1,27 @@
 {
   "version": "5",
   "specifiers": {
+    "jsr:@hig/jwt@~0.1.1": "0.1.1",
     "jsr:@hono/hono@^4.10.7": "4.10.7",
     "jsr:@std/dotenv@~0.225.5": "0.225.5",
+    "jsr:@std/encoding@1.0": "1.0.5",
     "npm:@types/node@*": "24.0.7"
   },
   "jsr": {
+    "@hig/jwt@0.1.1": {
+      "integrity": "d6a921aed4793e41d6154ddda25a493b5fbb442a089971bd528319409cf0b552",
+      "dependencies": [
+        "jsr:@std/encoding"
+      ]
+    },
     "@hono/hono@4.10.7": {
       "integrity": "b60512559d554f20a945e07a6c5f115e57cbd4c024da9217833c8e7b2c90355d"
     },
     "@std/dotenv@0.225.5": {
       "integrity": "9ce6f9d0ec3311f74a32535aa1b8c62ed88b1ab91b7f0815797d77a6f60c922f"
+    },
+    "@std/encoding@1.0.5": {
+      "integrity": "ecf363d4fc25bd85bd915ff6733a7e79b67e0e7806334af15f4645c569fefc04"
     }
   },
   "npm": {
@@ -26,6 +37,7 @@
   },
   "workspace": {
     "dependencies": [
+      "jsr:@hig/jwt@~0.1.1",
       "jsr:@hono/hono@^4.10.7",
       "jsr:@std/dotenv@~0.225.5"
     ]

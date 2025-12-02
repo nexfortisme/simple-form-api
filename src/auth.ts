@@ -1,7 +1,9 @@
-import { Hono, Context } from "hono";
-import db from "./database.ts";
-import { createUser, doesUserExist, getUserForLogin } from "./users.ts";
+import * as jwt from "@hig/jwt";
+import { Context, Hono } from "hono";
+import { getCookie, deleteCookie, setCookie } from "hono/cookie";
 import { pbkdf2Sync, randomBytes, randomUUID } from "node:crypto";
+
+import { createUser, doesUserExist, getUserForLogin } from "./users.ts";
 
 const ITERATIONS = 1000;
 const KEY_LENGTH = 64;
@@ -61,22 +63,51 @@ const login = async (c: Context) => {
     const cookiePayload = {
         iss : "simple-form-api",
         exp: Date.now() + 1000 * 60 * 60 * 24, // 1 day expiration
-        user: {
+        user: JSON.stringify({
             id: dbUser.id,
             username: dbUser.username,
             display_name: dbUser.display_name,
             email: dbUser.email
-        }
+        })
     }
 
-    // const userJWT = 
+    const userJWT = await jwt.encode(cookiePayload, Deno.env.get('JWT_SECRET') as string);
 
+    setCookie(c, "auth_token", userJWT, {
+        httpOnly: true,
+        secure: true,
+        sameSite: "Strict",
+        maxAge: 60 * 60 * 24, // 1 day
+        path: "/",
+    });
+
+    return c.text("Login successful", 200);
 }
 
-const logout = async (c: Context) => {
+const logout = (c: Context) => {
+    deleteCookie(c, "auth_token");
+    return c.text("Logout successful", 200);
 }
 
 const validate = async (c: Context) => {
+
+    const authToken = getCookie(c, "auth_token");
+
+    if (!authToken) {
+        return c.text("No auth token found", 401);
+    }
+
+    try {
+        const result = await jwt.verify(authToken, Deno.env.get('JWT_SECRET') as string);
+
+        if (result == "invalid" || result == "expired"){
+            return c.text("Invalid auth token", 401);
+        } else {
+            return c.text("Auth token is valid", 200);
+        }
+    } catch (_error) {
+        return c.text("Invalid auth token", 401);
+    }
 }
 
 auth.post("/register", register);

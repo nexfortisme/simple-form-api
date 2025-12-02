@@ -1,0 +1,7 @@
+# Folders
+.vscode
+dist
+
+# Files
+.env
+*.db

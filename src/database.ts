@@ -4,7 +4,7 @@ import { initUsersTable } from "./users.ts";
 const db = new DatabaseSync("sfa_dev.db");
 
 function initDB() {
-    initUsersTable();
+  initUsersTable();
 }
 
 export { initDB };

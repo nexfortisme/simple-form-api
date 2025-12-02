@@ -24,6 +24,7 @@ app.get("/api/hello", (c) => {
 
 app.route("/auth", await import("./src/auth.ts").then((mod) => mod.default));
 app.route("/posts", posts);
+app.route("/connect", await import("./testing/websocket_testing.ts").then((mod) => mod.default));
 
 // Catch-all for undefined routes
 app.notFound((c) => {

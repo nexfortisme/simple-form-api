@@ -2,6 +2,12 @@ import { Hono } from "hono";
 
 const app = new Hono();
 
+// All Posts - /
+// Single Post - /:id
+// Create Post - /
+// Update Post - /:id
+// Delete Post - /:id
+
 app.get("/", (c) => c.json({ message: "This is the posts endpoint" }));
 app.get("/:id", (c) => {
   const { id } = c.req.param();
@@ -14,3 +20,12 @@ app.post("/", async (c) => {
 });
 
 export default app;
+
+export interface Post {
+  id: string;
+  title: string;
+  content: string;
+  authorId: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
